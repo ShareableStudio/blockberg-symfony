@@ -1,0 +1,48 @@
+{
+    "name": "blockberg/symfony",
+    "description": "Gutenberg block editor for Symfony: bundle with a form type, Twig filter, media upload and rendering.",
+    "type": "symfony-bundle",
+    "homepage": "https://blockberg.dev",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Yang",
+            "email": "yang@shareable.studio"
+        }
+    ],
+    "keywords": [
+        "symfony",
+        "symfony-bundle",
+        "gutenberg",
+        "block-editor",
+        "form-type"
+    ],
+    "require": {
+        "php": ">=8.4.1 <8.7",
+        "blockberg/core": "^1.0.0",
+        "symfony/config": "^8.0",
+        "symfony/dependency-injection": "^8.0",
+        "symfony/filesystem": "^8.0",
+        "symfony/form": "^8.0",
+        "symfony/http-foundation": "^8.0",
+        "symfony/http-kernel": "^8.0",
+        "symfony/mime": "^8.0",
+        "symfony/routing": "^8.0",
+        "symfony/security-csrf": "^8.0",
+        "symfony/twig-bridge": "^8.0",
+        "twig/twig": "^3.20"
+    },
+    "suggest": {
+        "symfony/html-sanitizer": "To clean rendered content with the ready HtmlSanitizerSanitizer"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blockberg\\Symfony\\": "src/"
+        }
+    },
+    "support": {
+        "issues": "https://github.com/ShareableStudio/blockberg/issues",
+        "source": "https://github.com/ShareableStudio/blockberg/tree/v1.0.0/packages/symfony",
+        "docs": "https://github.com/ShareableStudio/blockberg/tree/v1.0.0/docs"
+    }
+}

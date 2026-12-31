@@ -1,0 +1,34 @@
+{#-
+This file is part of Blockberg.
+
+@copyright 2026 Shareable.Studio
+@author    Yang <yang@shareable.studio>
+@link      https://blockberg.dev
+@license   MIT (see LICENSE)
+-#}
+{# Form theme of BlockbergType, registered in twig.form_themes by BlockbergBundle. #}
+{% block blockberg_widget -%}
+{{ blockberg_editor_assets() }}
+{#- The newline after <textarea> is dropped by HTML parsers; it keeps a leading newline of the value. -#}
+<textarea id="{{ id }}" name="{{ full_name }}"
+{%- if disabled %} disabled="disabled"{% endif -%}
+{#- No "required": the editor hides the textarea, and browsers block a submit on a hidden invalid field. -#}
+{%- for attrname, attrvalue in attr -%}
+    {%- if attrvalue is same as(true) %} {{ attrname }}="{{ attrname }}"
+    {%- elseif attrvalue is not same as(false) %} {{ attrname }}="{{ attrvalue }}"{% endif -%}
+{%- endfor -%}
+>
+{{ value }}</textarea>
+<script>
+(function () {
+    var start = function () {
+        window.Blockberg.init(document.getElementById({{ id|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}), {{ blockberg_options_json|raw }});
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
+</script>
+{%- endblock %}
