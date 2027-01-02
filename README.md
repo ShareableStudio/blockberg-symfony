@@ -102,7 +102,7 @@ import). The controller:
    `{year}/{month}/{hash}.{ext}`, served at `media.url_prefix`
 
 It answers the stored item as JSON, or `{"error": "…"}` with 403, 422 or 500. Storage failures are logged. What is left to your
-app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/upload-safety.md).
+app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/upload-safety.md).
 
 ### Firewall and access control
 
@@ -182,7 +182,7 @@ The value is the address of the library; add your prefix if you moved it.
 
 Blocks of your own, for the editor and the page. A service that implements one of the Floe interfaces is
 found by itself; without autoconfiguration, tag it `blockberg.floe`. See
-[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/floes.md).
+[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/floes.md).
 
 ## Output safety
 
@@ -200,6 +200,13 @@ framework:
         sanitizers:
             app.content_sanitizer:
                 allow_safe_elements: true
+                allow_elements:
+                    button: [type]
+                allow_attributes:
+                    class: '*'
+                allow_relative_links: true
+                allow_relative_medias: true
+                max_input_length: -1
 
 services:
     app.blockberg_sanitizer:
@@ -210,7 +217,7 @@ blockberg:
     sanitizer: app.blockberg_sanitizer
 ```
 
-See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/output-safety.md).
+See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/output-safety.md).
 
 ## Example app
 
