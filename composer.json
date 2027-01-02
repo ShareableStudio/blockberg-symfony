@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": ">=8.4.1 <8.7",
-        "blockberg/core": "^1.1.0",
+        "blockberg/core": "^1.2.0",
         "symfony/config": "^8.0",
         "symfony/dependency-injection": "^8.0",
         "symfony/filesystem": "^8.0",
@@ -42,7 +42,7 @@
     },
     "support": {
         "issues": "https://github.com/ShareableStudio/blockberg/issues",
-        "source": "https://github.com/ShareableStudio/blockberg/tree/v1.1.0/packages/symfony",
-        "docs": "https://github.com/ShareableStudio/blockberg/tree/v1.1.0/docs"
+        "source": "https://github.com/ShareableStudio/blockberg/tree/v1.2.0/packages/symfony",
+        "docs": "https://github.com/ShareableStudio/blockberg/tree/v1.2.0/docs"
     }
 }
